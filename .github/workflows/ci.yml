@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        go-version: ['1.26']
+        go-version: ['1.26.12']  # patched stdlib for GO-2026-7049/7051/7052 (net/http, 1.26.12)
     steps:
       - uses: actions/checkout@v7
 
@@ -48,7 +48,7 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26'
+          go-version: '1.26.12'  # patched stdlib for GO-2026-7049/7051/7052 (net/http, 1.26.12)
 
       - name: govulncheck
         run: |
@@ -62,7 +62,7 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26'
+          go-version: '1.26.12'  # patched stdlib for GO-2026-7049/7051/7052 (net/http, 1.26.12)
 
       # Deliberately `latest` rather than a pin. A pinned v2.7.2 produced six
       # SA5011 false positives across miro-mcp-server and nordic-registry-mcp-server
